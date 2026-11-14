@@ -1,0 +1,19 @@
+[package]
+name = "wgpu-adreno-multiview-repro"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Minimal reproduction: Adreno 740 fails to link a multiview pipeline that passes a uniform struct by value"
+publish = false
+
+[dependencies]
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "parking_lot", "vulkan", "wgsl"] }
+pollster = "0.4"
+env_logger = "0.11"
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+wgpu = { version = "=30.0.1", default-features = false, features = ["metal"] }
+
+[dev-dependencies]
+naga = { version = "=30.0.1", features = ["wgsl-in", "spv-out"] }
+rspirv = "0.12"
